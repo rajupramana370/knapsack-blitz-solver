@@ -80,6 +80,9 @@ def _pareto(subs):
 
 
 def solve_middle(items, capacity):
+    # Heaviest first: branches overflow the capacity sooner, so the
+    # intermediate subset lists stay smaller.
+    items.sort(reverse=True)
     half = len(items) // 2
     left_w, left_v = _pareto(_subsets(items[:half], capacity))
     right_w, right_v = _pareto(_subsets(items[half:], capacity))
